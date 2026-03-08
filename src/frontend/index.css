@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Pixora Light Mode - Clean, editorial */
+    --background: 0.98 0.002 250;
+    --foreground: 0.12 0.015 260;
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.015 260;
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.015 260;
+    --primary: 0.6 0.22 25;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.94 0.005 250;
+    --secondary-foreground: 0.25 0.015 260;
+    --muted: 0.94 0.005 250;
+    --muted-foreground: 0.52 0.01 250;
+    --accent: 0.96 0.015 250;
+    --accent-foreground: 0.25 0.015 260;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.9 0.005 250;
+    --input: 0.9 0.005 250;
+    --ring: 0.6 0.22 25;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.12 0.015 260;
+    --sidebar-primary: 0.6 0.22 25;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.94 0.005 250;
+    --sidebar-accent-foreground: 0.25 0.015 260;
+    --sidebar-border: 0.9 0.005 250;
+    --sidebar-ring: 0.6 0.22 25;
+
+    /* Pixora custom tokens */
+    --brand: 0.62 0.22 22;
+    --brand-soft: 0.95 0.04 25;
+    --brand-glow: 0.65 0.2 20;
+    --surface: 1 0 0;
+    --surface-raised: 0.98 0.002 250;
+  }
+
+  .dark {
+    --background: 0.1 0.005 260;
+    --foreground: 0.95 0.005 260;
+    --card: 0.14 0.007 260;
+    --card-foreground: 0.95 0.005 260;
+    --popover: 0.17 0.007 260;
+    --popover-foreground: 0.95 0.005 260;
+    --primary: 0.72 0.2 22;
+    --primary-foreground: 0.09 0.01 260;
+    --secondary: 0.2 0.008 260;
+    --secondary-foreground: 0.9 0.005 260;
+    --muted: 0.18 0.006 260;
+    --muted-foreground: 0.6 0.01 260;
+    --accent: 0.22 0.01 260;
+    --accent-foreground: 0.9 0.005 260;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.09 0.01 260;
+    --border: 0.25 0.008 260;
+    --input: 0.22 0.008 260;
+    --ring: 0.72 0.2 22;
+    --chart-1: 0.72 0.2 22;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.12 0.006 260;
+    --sidebar-foreground: 0.95 0.005 260;
+    --sidebar-primary: 0.72 0.2 22;
+    --sidebar-primary-foreground: 0.09 0.01 260;
+    --sidebar-accent: 0.18 0.008 260;
+    --sidebar-accent-foreground: 0.9 0.005 260;
+    --sidebar-border: 0.22 0.007 260;
+    --sidebar-ring: 0.72 0.2 22;
+
+    /* Pixora dark custom tokens */
+    --brand: 0.72 0.2 22;
+    --brand-soft: 0.18 0.04 22;
+    --brand-glow: 0.68 0.21 20;
+    --surface: 0.14 0.007 260;
+    --surface-raised: 0.17 0.007 260;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark light;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Figtree', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+  .pixora-gradient {
+    background: linear-gradient(135deg, oklch(0.72 0.2 22), oklch(0.65 0.22 320), oklch(0.62 0.2 260));
+  }
+  .pixora-gradient-text {
+    background: linear-gradient(135deg, oklch(0.72 0.2 22), oklch(0.65 0.22 320));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .story-ring {
+    background: linear-gradient(135deg, oklch(0.72 0.2 22), oklch(0.65 0.22 320), oklch(0.62 0.2 260));
+  }
+  .nav-bar {
+    background: oklch(var(--card) / 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid oklch(var(--border));
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
